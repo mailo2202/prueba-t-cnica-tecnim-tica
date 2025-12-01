@@ -1,0 +1,29 @@
+## Backend
+MovieApp.Api/bin/
+MovieApp.Api/obj/
+MovieApp.Api/*.db
+MovieApp.Api/*.db-shm
+MovieApp.Api/*.db-wal
+MovieApp.Api/.vs/
+MovieApp.Api/.vscode/
+
+## Frontend
+movie-app-frontend/node_modules/
+movie-app-frontend/dist/
+movie-app-frontend/.vite/
+
+## General
+.DS_Store
+*.log
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+
+## Sensitive files
+**/appsettings.Development.json
+**/appsettings.Production.json
+**/.env
+**/.env.local
+
