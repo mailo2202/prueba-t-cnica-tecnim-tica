@@ -1,0 +1,38 @@
+services:
+  movieapp-api:
+    build:
+      context: ./MovieApp.Api
+      dockerfile: Dockerfile
+    container_name: movieapp-api
+    ports:
+      - "5000:5000"
+    environment:
+      - ASPNETCORE_URLS=http://+:5000
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Data Source=/app/data/movieapp.db
+    volumes:
+      - movieapp-db:/app/data
+    networks:
+      - movieapp-network
+    restart: unless-stopped
+
+  movieapp-frontend:
+    build:
+      context: ./movie-app-frontend
+      dockerfile: Dockerfile
+    container_name: movieapp-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - movieapp-api
+    networks:
+      - movieapp-network
+    restart: unless-stopped
+
+volumes:
+  movieapp-db:
+
+networks:
+  movieapp-network:
+    driver: bridge
+
